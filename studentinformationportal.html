@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusIQ student information portal">
+  <title>CampusIQ | University Portal</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#191919;--muted:#691bd0;--line:#d1ac3c;--bg:#91e2dc;--white:#0a4757;--primary:#ebd453;--primary2:#9691dc;--soft:#e9f3f5;--green:#168b69;--red:#c64e62;--shadow:0 14px 45px rgba(29,37,78,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.hidden{display:none!important}.topbar{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f1f6;background:#fff;position:sticky;top:0;z-index:20}.brand,.dash-brand{font:800 23px Manrope,sans-serif;letter-spacing:-1px;display:flex;align-items:center;gap:8px}.brand>span:last-child,.dash-brand>span:last-child{color:var(--primary)}.brand-mark,.mini-logo{width:34px;height:34px;border-radius:11px;background:var(--primary);color:white;display:inline-grid;place-items:center;font:800 19px Manrope}.topbar nav{display:flex;align-items:center;gap:27px}.nav-link{font-size:13px;color:#626b83}.nav-link:hover,.nav-link.active{color:var(--primary)}.btn{border:0;border-radius:9px;padding:11px 19px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn-primary{background:var(--primary);color:#fff;box-shadow:0 7px 17px #0501332b}.btn-outline{background:white;color:var(--primary);border:1px solid #dcd9ff}.btn-light{background:#fff;color:var(--ink)}.btn-large{padding:15px 23px}.menu-toggle{display:none;background:none;border:0;font-size:24px}.hero{padding:85px 9% 90px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;background:linear-gradient(115deg,#fafaff,#f5f4ff)}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--primary)}h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-1px}.hero h1{font-size:clamp(42px,5vw,65px);line-height:1.1;margin:19px 0}.hero h1 span,.section-heading h2 span{color:var(--primary)}.hero-copy>p{max-width:510px;color:var(--muted);line-height:1.8;font-size:15px}.hero-actions{display:flex;gap:12px;margin:28px 0}.hero-note{font-size:11px;color:var(--muted);margin-top:25px}.online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#20b486;margin-right:7px}.hero-art{min-height:390px;display:grid;place-items:center;position:relative}.hero-orbit{position:absolute;border:1px solid #dedbff;border-radius:50%;width:390px;height:390px}.orbit-two{width:310px;height:310px;border-style:dashed}.preview-card{z-index:1;width:min(390px,90%);background:white;border:1px solid #ecebfa;border-radius:18px;padding:23px;box-shadow:0 25px 65px #2b28601c;transform:rotate(-2deg)}.preview-head,.preview-row{display:flex;align-items:center;gap:12px}.preview-head small,.preview-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.preview-menu{margin-left:auto;color:#a6a8b8}.preview-welcome{margin:28px 0 17px;font-size:15px}.preview-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.preview-stats div{background:#f8f8ff;padding:14px;border-radius:10px}.preview-stats small{display:block;color:var(--muted);font-size:10px}.preview-stats strong{display:block;font:800 25px Manrope;margin-top:7px}.preview-progress{height:7px;background:#eeeefa;border-radius:10px;margin:14px 0 22px}.preview-progress span{display:block;width:92%;height:100%;background:#4cbd94;border-radius:10px}.preview-row{padding:12px 0;border-top:1px solid #f0f0f6}.preview-row>div{flex:1}.preview-row b{font-size:11px}.preview-row>strong{color:var(--muted)}.preview-icon{width:32px;height:32px;background:#e9f7f2;color:#168b69;border-radius:9px;display:grid;place-items:center}.preview-icon.purple{background:#efeeff;color:var(--primary)}.floating-tag{position:absolute;z-index:2;background:#fff;padding:12px 15px;border-radius:10px;box-shadow:var(--shadow);font-size:11px;font-weight:700}.tag-top{top:35px;right:0}.tag-bottom{bottom:35px;left:0}.trust-strip{padding:25px 9%;display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);color:#69718a;font-size:12px}.trust-strip span{font-size:9px;letter-spacing:1.5px;color:#a0a5b6}.content-section{padding:85px 9%}.section-heading{text-align:center;max-width:600px;margin:0 auto 40px}.section-heading h2{font-size:35px;margin:13px 0}.section-heading p,.contact-section p,.about-band p{color:var(--muted);font-size:14px;line-height:1.8}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{padding:25px;border:1px solid var(--line);border-radius:13px}.feature-icon{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-size:20px}.feature-card h3{font-size:16px;margin:20px 0 8px}.feature-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.about-band{padding:55px 9%;background:#211e43;color:#fff;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;align-items:center}.about-band .eyebrow{color:#bcb6ff}.about-band h2{font-size:27px;margin:13px 0}.about-band p{color:#c1bfd5}.about-number{border-left:1px solid #514d70;padding-left:20px}.about-number strong{display:block;font:800 29px Manrope;color:#a69eff}.about-number span{display:block;color:#d1cfe0;font-size:11px;margin-top:8px}.contact-section{padding:65px 9%;display:flex;justify-content:space-between;align-items:center;gap:30px}.contact-section h2{margin:12px 0}.contact-box{display:grid;gap:9px;padding:23px 28px;border:1px solid var(--line);border-radius:12px;font-size:12px;color:var(--muted)}.contact-box b{color:var(--ink);font-size:14px}.site-footer{padding:25px 9%;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px}.site-footer .brand{color:var(--ink);font-size:17px}.site-footer .brand-mark{width:27px;height:27px;font-size:15px}
+.auth-page{min-height:calc(100vh - 78px);display:grid;grid-template-columns: .85fr 1.15fr}.auth-aside{background:linear-gradient(145deg,#198aac,#5146d8);color:#fff;padding:90px 12%;position:relative;overflow:hidden}.auth-aside .eyebrow{color:#c8c3ff}.auth-aside h1{font-size:42px;line-height:1.2;margin:22px 0}.auth-aside p{color:#d0cdeb;line-height:1.8;font-size:14px}.auth-aside-mark{position:absolute;bottom:-130px;right:-30px;font:800 330px Manrope;color:#ffffff0d}.auth-panel{padding:35px 10%;position:relative;display:flex;align-items:center;justify-content:center}.back-link{position:absolute;top:30px;left:10%;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px}.auth-form-wrap{width:min(440px,100%);padding:40px 0}.auth-form-wrap h2{font-size:29px;margin:12px 0 7px}.muted{color:var(--muted);font-size:12px;margin-bottom:28px}.auth-form-wrap form{display:grid;gap:17px}.auth-form-wrap label{font-size:12px;font-weight:700;color:#454d65}.auth-form-wrap input,.auth-form-wrap select{display:block;width:100%;height:45px;border:1px solid #e2e5ef;border-radius:8px;padding:0 12px;margin-top:8px;outline:none;color:var(--ink);background:white}.auth-form-wrap input:focus,.auth-form-wrap select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #5146d814}.password-wrap{position:relative}.password-wrap input{padding-right:55px}.show-password{position:absolute;right:10px;top:21px;border:0;background:none;color:var(--primary);font-size:10px;cursor:pointer}.form-between{display:flex;justify-content:space-between;align-items:center}.form-between a,.auth-switch a{color:var(--primary);font-weight:700}.check-label{display:flex!important;align-items:center;gap:7px;font-weight:400!important}.check-label input{width:14px;height:14px;margin:0}.full-btn{width:100%;height:46px}.auth-switch{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}.demo-hint{background:#f5f4ff;border:1px solid #e6e3ff;border-radius:9px;padding:13px 15px;display:grid;gap:5px;margin-top:23px;font-size:11px;color:#67628d}.demo-hint b{color:#38326f}.form-message{font-size:12px;line-height:1.5;color:var(--red)}.form-message.success{color:var(--green)}.form-grid{grid-template-columns:1fr 1fr;gap:12px 15px!important}.span-two{grid-column:span 2}
+.dashboard-page{min-height:100vh;background:#f6f7fb;--dash-ink:#1d2540}.dash-sidebar{width:245px;background:#2f032e;color:#a1d19f;position:fixed;inset:0 auto 0 0;padding:24px 16px;display:flex;flex-direction:column;z-index:15;overflow:auto}.dash-brand{color:#e7abab;padding:0 9px 27px;font-size:21px}.dash-brand>span:last-child{color:#44c7f3}.side-user{display:flex;gap:11px;align-items:center;padding:14px 10px;background:#ffffff0c;border-radius:10px;margin-bottom:25px}.user-avatar{width:39px;height:39px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e5e2ff;color:#b1aed5;font-size:12px;font-weight:800}.side-user b{display:block;font-size:11px;color:#fff}.side-user small{display:block;font-size:10px;color:#aaa6c9;margin-top:4px}.side-label{font-size:9px;letter-spacing:1.5px;color:#8581a8;padding:0 11px 9px}.dash-link,.logout-link{display:flex;align-items:center;gap:12px;color:#c7c4dd;padding:12px;border-radius:8px;margin:2px 0;font-size:12px;border:0;background:none;text-align:left;cursor:pointer;width:100%}.dash-link.active,.dash-link:hover,.logout-link:hover{background:#be7198;color:#fff}.logout-link{margin-top:8px}.sidebar-foot{margin-top:auto;border-top:1px solid #ffffff18;padding:17px 9px 0;color:#8d89ac;font-size:9px;line-height:1.8}.dash-main{margin-left:245px;min-height:100vh}.dash-topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 30px;gap:20px;position:sticky;top:0;z-index:10}.dash-search{display:flex;align-items:center;gap:10px;background:#f6f7fb;border-radius:8px;padding:0 12px;width:min(350px,45%);height:38px;color:#8c92a5}.dash-search input{border:0;outline:0;background:none;width:100%;font-size:11px}.top-actions{margin-left:auto;display:flex;align-items:center;gap:13px}.icon-btn{border:0;background:#f6f7fb;width:34px;height:34px;border-radius:9px;cursor:pointer;color:#68718b;position:relative}.notification-btn i{position:absolute;width:6px;height:6px;background:#ec6981;border:1px solid white;border-radius:50%;top:7px;right:8px}.account-chip{border:0;background:none;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;cursor:pointer;color:var(--ink)}.user-avatar.small{width:30px;height:30px;font-size:10px}.dash-content{padding:29px 32px;max-width:1500px;margin:auto}.dash-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}.dash-heading h1{font-size:24px;margin:0 0 6px}.dash-heading p{font-size:11px;color:var(--muted);margin:0}.dash-card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.dash-card,.panel{background:#fff;border:1px solid #edf0f5;border-radius:11px;padding:19px;box-shadow:0 3px 12px #1c245008}.dash-card-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.metric-icon{width:32px;height:32px;border-radius:9px;background:#efeeff;color:var(--primary);display:grid;place-items:center;font-size:15px}.metric{font:800 25px Manrope;margin:12px 0 4px}.metric-note{font-size:10px;color:#1a9a75}.dash-grid-two{display:grid;grid-template-columns:1.35fr 1fr;gap:17px;margin-bottom:18px}.panel h3{font:700 14px Manrope;margin:0 0 16px}.panel-sub{color:var(--muted);font-size:10px;margin-top:-10px;margin-bottom:16px}.profile-summary{display:flex;align-items:center;gap:15px;padding:18px;background:#f8f8ff;border-radius:10px;margin-bottom:15px}.profile-summary .user-avatar{width:55px;height:55px;font-size:17px}.profile-summary h3{margin:0 0 5px}.profile-summary p{font-size:10px;color:var(--muted);margin:0}.data-list{display:grid;grid-template-columns:1fr 1fr;gap:15px}.data-item small{display:block;color:var(--muted);font-size:9px;margin-bottom:5px}.data-item b{font-size:11px;overflow-wrap:anywhere}.bar-row{margin:14px 0}.bar-meta{display:flex;justify-content:space-between;font-size:10px;margin-bottom:7px}.bar-meta span{color:var(--muted)}.bar-track{height:7px;background:#f0f1f7;border-radius:9px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,#5146d8,#8a80fa);border-radius:9px}.notice-item{padding:12px 0;border-bottom:1px solid #f0f1f6}.notice-item:last-child{border:0}.notice-item b{display:block;font-size:11px;margin-bottom:5px}.notice-item span{font-size:10px;color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #eff0f5;font-size:10px}th{color:#8189a0;font-weight:700;background:#fafaff}td{color:#434b63}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#e8f7f1;color:#188766;font-size:9px}.pill.pending{background:#fff4e6;color:#b77820}.action-btn{border:0;border-radius:7px;background:#efeeff;color:var(--primary);font-size:10px;padding:8px 11px;cursor:pointer}.profile-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.profile-edit-grid label{font-size:10px;color:var(--muted)}.profile-edit-grid input,.profile-edit-grid select,.profile-edit-grid textarea{display:block;width:100%;margin-top:6px;border:1px solid #e5e7ef;border-radius:7px;padding:11px;font-size:11px;outline:0;background:white;color:var(--ink)}.profile-edit-grid input:focus{border-color:var(--primary)}.section-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.section-toolbar input{border:1px solid #e5e7ef;border-radius:7px;padding:9px 11px;font-size:10px;outline:0}.empty-state{padding:35px;text-align:center;color:var(--muted);font-size:12px}.toast{position:fixed;bottom:25px;right:25px;background:#211e43;color:white;padding:13px 18px;border-radius:9px;font-size:12px;box-shadow:var(--shadow);z-index:50;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}
+.dashboard-page.dark{background:#17182a;color:#eee}.dashboard-page.dark .dash-topbar,.dashboard-page.dark .dash-card,.dashboard-page.dark .panel{background:#24263c;border-color:#34364f;color:#eee}.dashboard-page.dark .dash-search,.dashboard-page.dark .icon-btn{background:#30324a;color:#ddd}.dashboard-page.dark .dash-search input{color:#fff}.dashboard-page.dark th{background:#30324a;color:#c5c6d8}.dashboard-page.dark td{color:#ddd;border-color:#383a52}.dashboard-page.dark .profile-summary{background:#30324a}.dashboard-page.dark .profile-edit-grid input,.dashboard-page.dark .profile-edit-grid select{background:#30324a;border-color:#44465f;color:#fff}.dashboard-page.dark .bar-track{background:#3a3b53}
+@media(max-width:1000px){.hero{padding-left:6%;padding-right:6%;gap:25px}.about-band{grid-template-columns:1fr 1fr}.dash-card-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.topbar{padding:0 5%;height:68px}.menu-toggle{display:block}.topbar nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:20px 6%;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:16px}.topbar nav.open{display:flex}.hero{grid-template-columns:1fr;padding:60px 7%}.hero-art{min-height:350px}.trust-strip{flex-wrap:wrap;padding:22px 7%}.trust-strip span{width:100%}.content-section{padding:60px 7%}.feature-grid{grid-template-columns:1fr 1fr}.about-band{padding:45px 7%;grid-template-columns:1fr 1fr}.contact-section{padding:50px 7%;display:block}.contact-box{margin-top:20px}.site-footer{padding:22px 7%;display:block}.site-footer>span{display:block;margin-top:13px}.auth-page{grid-template-columns:1fr}.auth-aside{display:none}.auth-panel{padding:65px 7%}.back-link{left:7%}.dash-sidebar{transform:translateX(-100%);transition:.25s}.dash-sidebar.open{transform:translateX(0);box-shadow:var(--shadow)}.dash-main{margin-left:0}.dash-topbar{padding:0 15px}.dash-content{padding:22px 15px}.dash-grid-two{grid-template-columns:1fr}.dash-search{width:40%}.account-chip>span:not(.user-avatar){display:none}.profile-edit-grid{grid-template-columns:1fr}.dash-heading h1{font-size:21px}}
+@media(max-width:460px){.hero h1{font-size:41px}.feature-grid{grid-template-columns:1fr}.about-band{grid-template-columns:1fr}.about-number{padding:10px 0;border-left:0;border-top:1px solid #514d70}.hero-actions{flex-wrap:wrap}.dash-card-grid{gap:9px}.dash-card{padding:13px}.metric{font-size:21px}.top-actions{gap:6px}.dash-search{width:36%}.form-grid{grid-template-columns:1fr}.span-two{grid-column:span 1}.auth-form-wrap h2{font-size:25px}}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">C</span> Campus<span>IQ</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home" data-page="home" class="nav-link active">Home</a>
+      <a href="#about" data-page="about" class="nav-link">About</a>
+      <a href="#features" data-page="features" class="nav-link">Features</a>
+      <a href="#contact" data-page="contact" class="nav-link">Contact</a>
+      <button class="btn btn-outline" data-page="login">Login</button>
+      <button class="btn btn-primary" data-page="register">Register</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section class="page landing-page" id="homePage">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">YOUR CAMPUS. ONE PLATFORM.</span>
+          <h1>Make your student journey <span>smarter.</span></h1>
+          <p>One secure place to access academic information, attendance, examinations, assignments and essential campus services.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-large" data-page="register">Get started <span>→</span></button>
+            <button class="btn btn-light btn-large" data-page="login">Student login</button>
+          </div>
+          <div class="hero-note"><span class="online-dot"></span> A connected experience for your campus community</div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="preview-card">
+            <div class="preview-head"><span class="mini-logo">C</span><div><b>Student overview</b><small>Academic snapshot</small></div><span class="preview-menu">•••</span></div>
+            <div class="preview-welcome">Good morning! <b>Student 👋</b></div>
+            <div class="preview-stats"><div><small>Attendance</small><strong>92%</strong></div><div><small>Current GPA</small><strong>8.9</strong></div></div>
+            <div class="preview-progress"><span></span></div>
+            <div class="preview-row"><span class="preview-icon">▦</span><div><b>Upcoming classes</b><small>View your weekly timetable</small></div><strong>›</strong></div>
+            <div class="preview-row"><span class="preview-icon purple">✓</span><div><b>Assignments</b><small>Keep track of deadlines</small></div><strong>›</strong></div>
+          </div>
+          <div class="floating-tag tag-top">✦ Learning made simpler</div>
+          <div class="floating-tag tag-bottom">✓ Everything in one place</div>
+        </div>
+      </div>
+      <div class="trust-strip"><span>DESIGNED FOR CAMPUS LIFE</span><b>Academics</b><b>Student services</b><b>Communication</b><b>Progress tracking</b></div>
+      <section class="content-section" id="features">
+        <div class="section-heading"><span class="eyebrow">CAMPUSIQ FEATURES</span><h2>Everything you need, <span>within reach.</span></h2><p>Simple tools that help students stay informed and organised throughout their academic journey.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">▤</div><h3>Academic records</h3><p>Keep course details, semester information, grades and results together.</p></article>
+          <article class="feature-card"><div class="feature-icon">◷</div><h3>Attendance</h3><p>Review attendance summaries and subject-wise attendance records.</p></article>
+          <article class="feature-card"><div class="feature-icon">▦</div><h3>Timetable</h3><p>Find your weekly class schedule and examination dates quickly.</p></article>
+          <article class="feature-card"><div class="feature-icon">✉</div><h3>Campus updates</h3><p>Stay aware of notices, assignment reminders and announcements.</p></article>
+          <article class="feature-card"><div class="feature-icon">₹</div><h3>Fee information</h3><p>View fee summaries and sample payment records in your account.</p></article>
+          <article class="feature-card"><div class="feature-icon">♙</div><h3>Student profile</h3><p>Maintain your contact information and personal profile details.</p></article>
+        </div>
+      </section>
+      <section class="about-band" id="about"><div><span class="eyebrow">ABOUT CAMPUSIQ</span><h2>A clearer view of campus life.</h2><p>CampusIQ is a student portal prototype designed to bring common university information into one convenient digital space.</p></div><div class="about-number"><strong>01</strong><span>Connected student experience</span></div><div class="about-number"><strong>02</strong><span>Organised academic information</span></div><div class="about-number"><strong>03</strong><span>Accessible campus services</span></div></section>
+      <section class="contact-section" id="contact"><div><span class="eyebrow">HAVE A QUESTION?</span><h2>We’re here to help.</h2><p>For this academic project, contact details can be customised by your institution.</p></div><div class="contact-box"><b>CampusIQ Support</b><span>support@campusiq.example</span><span>Monday – Friday · 9:00 AM – 5:00 PM</span></div></section>
+    </section>
+
+    <section class="page auth-page hidden" id="loginPage">
+      <div class="auth-aside"><span class="eyebrow">WELCOME BACK</span><h1>Your campus journey, all in one place.</h1><p>Sign in to access your personalised student workspace.</p><div class="auth-aside-mark">C</div></div>
+      <div class="auth-panel"><button class="back-link" data-page="home">← Back to home</button><div class="auth-form-wrap"><span class="eyebrow">STUDENT PORTAL</span><h2>Sign in to CampusIQ</h2><p class="muted">Enter your account details to continue.</p>
+        <form id="loginForm">
+          <label>Email address or Student ID<input id="loginIdentity" required autocomplete="username" placeholder="e.g. student@example.com"></label>
+          <label>Password<div class="password-wrap"><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password"><button type="button" class="show-password" data-toggle="loginPassword">Show</button></div></label>
+          <div class="form-between"><label class="check-label"><input type="checkbox" id="rememberMe"> Remember me</label><a href="#" data-page="forgot">Forgot password?</a></div>
+          <button class="btn btn-primary full-btn" type="submit">Sign in</button>
+          <div class="form-message" id="loginMessage"></div>
+        </form>
+        <p class="auth-switch">New to CampusIQ? <a href="#" data-page="register">Create an account</a></p>
+        <div class="demo-hint"><b>Demo student account</b><span>ID: NRI2026001</span><span>Email: jyothsna@example.com</span><span>Password: Jyo@1234</span></div>
+      </div></div>
+    </section>
+
+    <section class="page auth-page hidden" id="registerPage">
+      <div class="auth-aside"><span class="eyebrow">JOIN YOUR CAMPUS</span><h1>Create your student account.</h1><p>Register to access your academic information and campus services.</p><div class="auth-aside-mark">C</div></div>
+      <div class="auth-panel"><button class="back-link" data-page="home">← Back to home</button><div class="auth-form-wrap"><span class="eyebrow">NEW STUDENT</span><h2>Create an account</h2><p class="muted">Fields marked with * are required.</p>
+        <form id="registerForm" class="form-grid">
+          <label class="span-two">Full name *<input id="regName" required placeholder="Enter your full name"></label>
+          <label>Father's name<input id="regFather" placeholder="Father's name"></label>
+          <label>Student ID *<input id="regId" required placeholder="Your student ID"></label>
+          <label>Email address *<input id="regEmail" type="email" required placeholder="name@example.com"></label>
+          <label>Phone number *<input id="regPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></label>
+          <label>Department *<select id="regDepartment" required><option value="">Select department</option><option>CSE - AI & ML</option><option>Computer Science</option><option>Information Technology</option><option>Electronics & Communication</option><option>Mechanical Engineering</option><option>Electrical Engineering</option><option>Other</option></select></label>
+          <label>Year *<select id="regYear" required><option value="">Select year</option><option>First Year</option><option>Second Year</option><option>Third Year</option><option>Fourth Year</option></select></label>
+          <label class="span-two">Create password *<input id="regPassword" type="password" minlength="8" required placeholder="At least 8 characters"></label>
+          <label class="check-label span-two"><input type="checkbox" required> I confirm that the information provided is accurate.</label>
+          <button class="btn btn-primary full-btn span-two" type="submit">Create student account</button>
+          <div class="form-message span-two" id="registerMessage"></div>
+        </form>
+        <p class="auth-switch">Already registered? <a href="#" data-page="login">Sign in</a></p>
+      </div></div>
+    </section>
+
+    <section class="page auth-page hidden" id="forgotPage">
+      <div class="auth-aside"><span class="eyebrow">ACCOUNT SUPPORT</span><h1>Let’s get you back in.</h1><p>Use the demo reset flow to update a locally stored account password.</p><div class="auth-aside-mark">C</div></div>
+      <div class="auth-panel"><button class="back-link" data-page="login">← Back to login</button><div class="auth-form-wrap"><span class="eyebrow">PASSWORD HELP</span><h2>Reset password</h2><p class="muted">Enter your registered email and a new password.</p>
+        <form id="resetForm"><label>Registered email<input id="resetEmail" type="email" required></label><label>New password<input id="resetPassword" type="password" minlength="8" required></label><button class="btn btn-primary full-btn" type="submit">Update password</button><div class="form-message" id="resetMessage"></div></form>
+      </div></div>
+    </section>
+
+    <section class="page dashboard-page hidden" id="dashboardPage">
+      <aside class="dash-sidebar" id="dashSidebar">
+        <a class="dash-brand" href="#" data-dash="overview"><span class="brand-mark">C</span> Campus<span>IQ</span></a>
+        <div class="side-user"><div class="user-avatar" id="sideInitials">KJ</div><div><b id="sideName">Student Name</b><small id="sideRole">Student</small></div></div>
+        <small class="side-label">WORKSPACE</small>
+        <a href="#" class="dash-link active" data-dash="overview">▦ <span>Overview</span></a>
+        <a href="#" class="dash-link" data-dash="profile">♙ <span>My profile</span></a>
+        <a href="#" class="dash-link" data-dash="academics">▤ <span>Academics</span></a>
+        <a href="#" class="dash-link" data-dash="attendance">◷ <span>Attendance</span></a>
+        <a href="#" class="dash-link" data-dash="timetable">▦ <span>Timetable</span></a>
+        <a href="#" class="dash-link" data-dash="assignments">✓ <span>Assignments</span></a>
+        <a href="#" class="dash-link" data-dash="fees">₹ <span>Fee details</span></a>
+        <a href="#" class="dash-link" data-dash="library">▣ <span>Library</span></a>
+        <a href="#" class="dash-link" data-dash="notices">♧ <span>Announcements</span></a>
+        <a href="#" class="dash-link" data-dash="settings">⚙ <span>Settings</span></a>
+        <button class="logout-link" id="logoutBtn">↪ <span>Log out</span></button>
+        <div class="sidebar-foot">CampusIQ · Student portal<br>Educational prototype</div>
+      </aside>
+      <div class="dash-main">
+        <header class="dash-topbar"><button class="icon-btn" id="sideToggle" aria-label="Toggle sidebar">☰</button><div class="dash-search"><span>⌕</span><input id="portalSearch" placeholder="Search portal sections..."></div><div class="top-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button><button class="icon-btn notification-btn" id="notificationBtn" title="Notifications">♧<i></i></button><button class="account-chip" id="accountBtn"><span class="user-avatar small" id="topInitials">KJ</span><span id="topName">Student</span>⌄</button></div></header>
+        <div class="dash-content" id="dashContent"></div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <footer class="site-footer" id="siteFooter"><a class="brand" href="#" data-page="home"><span class="brand-mark">C</span> Campus<span>IQ</span></a><span>© 2026 CampusIQ. Student Information Portal · Academic project prototype.</span></footer>
+  <script>
+const STORAGE_KEY = "campusiq_users_v1";
+const SESSION_KEY = "campusiq_session_v1";
+const defaultUser = {
+  id:"NRI2026001", name:"Kolagani Jyothsna", father:"Vaddikasulu",
+  email:"jyothsna@example.com", phone:"9876543210", department:"CSE - AI & ML",
+  year:"First Year", semester:"Semester 1", password:"Jyo@1234", role:"Student",
+  dob:"2009-04-18", address:"", emergency:"", blood:"", cgpa:"9.2", attendance:92,
+  assignments:4, feeStatus:"Paid"
+};
+const sample = {
+  notices:[
+    ["Internal examination schedule released","Academic Office · 2 days ago"],
+    ["Web Development mini project submission reminder","Department · 3 days ago"],
+    ["Technical seminar registration is open","Student Affairs · 5 days ago"]
+  ],
+  subjects:[["CS101","Python Programming","4","Faculty A"],["CS102","Web Development","3","Faculty B"],["MA101","Mathematics","4","Faculty C"],["CS103","Artificial Intelligence","3","Faculty D"]],
+  attendance:[["Python Programming",46,50,92],["Web Development",44,48,91.6],["Mathematics",42,48,87.5],["Artificial Intelligence",45,50,90]],
+  timetable:[["Monday","Python","Mathematics","English","Web Development"],["Tuesday","AI","Python","Mathematics","Lab"],["Wednesday","Web Development","English","AI","Python"],["Thursday","Mathematics","AI","Python","Lab"],["Friday","English","Web Development","AI","Mathematics"]],
+  exams:[["Internal Assessment 1","Python Programming","15 Dec 2026","Scheduled"],["Internal Assessment 1","Mathematics","17 Dec 2026","Scheduled"],["Internal Assessment 1","Web Development","19 Dec 2026","Scheduled"]],
+  assignments:[["Python Programs","Python Programming","10 Dec 2026","Pending"],["Mini Project","Web Development","20 Dec 2026","Pending"],["AI Report","Artificial Intelligence","25 Dec 2026","Completed"]],
+  books:[["Python Programming","LIB101","01 Dec 2026","15 Dec 2026"],["Introduction to AI","LIB102","02 Dec 2026","16 Dec 2026"]]
+};
+function getUsers(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[defaultUser]}catch{return [defaultUser]}}
+function saveUsers(users){localStorage.setItem(STORAGE_KEY,JSON.stringify(users))}
+if(!localStorage.getItem(STORAGE_KEY)) saveUsers([defaultUser]);
+let currentUser=null;
+let activeDash="overview";
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+function initials(name="Student"){return name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}
+function escapeHTML(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function showPage(page){
+  $$(".page").forEach(p=>p.classList.add("hidden"));
+  const target=$("#"+page+"Page"); if(target) target.classList.remove("hidden");
+  $("#siteFooter").classList.toggle("hidden",page==="dashboard");
+  $("#mainNav").classList.toggle("open",false);
+  $$(".nav-link").forEach(a=>a.classList.toggle("active",a.dataset.page===page));
+  window.scrollTo(0,0);
+}
+function goDashboard(user){
+  currentUser=user;localStorage.setItem(SESSION_KEY,user.id);
+  $("#siteFooter").classList.add("hidden");showPage("dashboard");renderDashboard();toast("Welcome to CampusIQ, "+user.name.split(" ")[0]+"!");
+}
+function logout(){currentUser=null;localStorage.removeItem(SESSION_KEY);showPage("home");toast("You have logged out.");}
+function setMessage(id,msg,success=false){const el=$("#"+id);el.textContent=msg;el.classList.toggle("success",success)}
+document.addEventListener("click",e=>{
+  const page=e.target.closest("[data-page]");if(page){e.preventDefault();showPage(page.dataset.page)}
+  const dash=e.target.closest("[data-dash]");if(dash){e.preventDefault();activeDash=dash.dataset.dash;renderDashboard();$("#dashSidebar").classList.remove("open")}
+  const toggle=e.target.closest("[data-toggle]");if(toggle){const input=$("#"+toggle.dataset.toggle);input.type=input.type==="password"?"text":"password";toggle.textContent=input.type==="password"?"Show":"Hide"}
+});
+$("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
+$("#loginForm").addEventListener("submit",e=>{
+  e.preventDefault();const identity=$("#loginIdentity").value.trim().toLowerCase(),password=$("#loginPassword").value;
+  const user=getUsers().find(u=>(u.email.toLowerCase()===identity||u.id.toLowerCase()===identity)&&u.password===password);
+  if(!user){setMessage("loginMessage","We couldn't find a matching account. Check your details and try again.");return}
+  setMessage("loginMessage","",true);goDashboard(user);
+});
+$("#registerForm").addEventListener("submit",e=>{
+  e.preventDefault();const users=getUsers();
+  const user={id:$("#regId").value.trim(),name:$("#regName").value.trim(),father:$("#regFather").value.trim(),email:$("#regEmail").value.trim().toLowerCase(),phone:$("#regPhone").value.trim(),department:$("#regDepartment").value,year:$("#regYear").value,semester:"Semester 1",password:$("#regPassword").value,role:"Student",dob:"",address:"",emergency:"",blood:"",cgpa:"—",attendance:0,assignments:0,feeStatus:"Pending"};
+  if(users.some(u=>u.id.toLowerCase()===user.id.toLowerCase()||u.email===user.email)){setMessage("registerMessage","That Student ID or email is already registered.");return}
+  users.push(user);saveUsers(users);setMessage("registerMessage","Account created successfully! You can now sign in.",true);
+  $("#registerForm").reset();setTimeout(()=>showPage("login"),1100);
+});
+$("#resetForm").addEventListener("submit",e=>{
+  e.preventDefault();const users=getUsers(),email=$("#resetEmail").value.trim().toLowerCase(),u=users.find(x=>x.email===email);
+  if(!u){setMessage("resetMessage","No account found with that email address.");return}
+  u.password=$("#resetPassword").value;saveUsers(users);setMessage("resetMessage","Password updated in this browser. Please sign in.",true);
+});
+$("#logoutBtn").addEventListener("click",logout);
+$("#sideToggle").addEventListener("click",()=>$("#dashSidebar").classList.toggle("open"));
+$("#themeBtn").addEventListener("click",()=>{$("#dashboardPage").classList.toggle("dark");localStorage.setItem("campusiq_dark",$("#dashboardPage").classList.contains("dark")?"1":"0")});
+$("#notificationBtn").addEventListener("click",()=>{activeDash="notices";renderDashboard()});
+$("#accountBtn").addEventListener("click",()=>{activeDash="profile";renderDashboard()});
+$("#portalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const map={profile:"profile",attendance:"attendance",academic:"academics",result:"academics",timetable:"timetable",assignment:"assignments",fee:"fees",library:"library",notice:"notices",setting:"settings"};const key=Object.keys(map).find(k=>q.includes(k));if(key){activeDash=map[key];renderDashboard()}else toast("No matching portal section found.")}});
+function table(headers,rows){return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+function heading(title,sub,action=""){return `<div class="dash-heading"><div><h1>${title}</h1><p>${sub}</p></div>${action}</div>`}
+function panel(title,body,sub=""){return `<section class="panel"><h3>${title}</h3>${sub?`<p class="panel-sub">${sub}</p>`:""}${body}</section>`}
+function overview(){
+ const u=currentUser;
+ const bars=sample.attendance.map(a=>`<div class="bar-row"><div class="bar-meta"><b>${a[0]}</b><span>${a[3]}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${a[3]}%"></div></div></div>`).join("");
+ const notices=sample.notices.map(n=>`<div class="notice-item"><b>${n[0]}</b><span>${n[1]}</span></div>`).join("");
+ return `${heading("Good day, "+escapeHTML(u.name.split(" ")[0])+" 👋","Here’s your academic overview for "+escapeHTML(u.year)+" · "+escapeHTML(u.semester),'<button class="btn btn-primary" data-dash="profile">View profile</button>')}
+ <div class="dash-card-grid">
+ ${metric("Attendance",u.attendance+"%","◷","Your attendance overview")}
+ ${metric("Current CGPA",u.cgpa,"★","Academic performance")}
+ ${metric("Assignments",u.assignments,"✓","Items to review")}
+ ${metric("Fee status",escapeHTML(u.feeStatus),"₹","Current account status")}
+ </div>
+ <div class="dash-grid-two">${panel("Attendance by subject",bars,"Sample academic data · update with official records when available")}${panel("Student profile",`<div class="profile-summary"><div class="user-avatar">${initials(u.name)}</div><div><h3>${escapeHTML(u.name)}</h3><p>${escapeHTML(u.id)} · ${escapeHTML(u.department)}</p></div></div><div class="data-list">${dataItem("Email",u.email)}${dataItem("Phone",u.phone)}${dataItem("Academic year",u.year)}${dataItem("Semester",u.semester)}</div><button class="action-btn" style="margin-top:17px" data-dash="profile">Edit profile →</button>`)}</div>
+ <div class="dash-grid-two">${panel("Latest announcements",notices)}${panel("Quick access",`<div class="quick-links"><button class="action-btn" data-dash="timetable">View timetable</button> <button class="action-btn" data-dash="assignments">Assignments</button> <button class="action-btn" data-dash="academics">Academic records</button> <button class="action-btn" data-dash="fees">Fee details</button></div>`)}</div>`;
+}
+function metric(label,value,icon,note){return `<div class="dash-card"><div class="dash-card-top"><span>${label}</span><span class="metric-icon">${icon}</span></div><div class="metric">${value}</div><div class="metric-note">${note}</div></div>`}
+function dataItem(k,v){return `<div class="data-item"><small>${k}</small><b>${escapeHTML(v||"Not provided")}</b></div>`}
+function profilePage(){const u=currentUser;return `${heading("My profile","View and update your personal information.")}${panel("Personal information",`<form id="profileForm"><div class="profile-edit-grid">
+${field("Full name","name",u.name)}${field("Father's name","father",u.father)}${field("Student ID","id",u.id,true)}${field("Date of birth","dob",u.dob,"date")}${field("Email address","email",u.email,"email")}${field("Phone number","phone",u.phone)}${field("Department","department",u.department)}${field("Academic year","year",u.year)}${field("Semester","semester",u.semester)}${field("Current address","address",u.address)}${field("Emergency contact","emergency",u.emergency)}${field("Blood group","blood",u.blood)}</div><button class="btn btn-primary" type="submit" style="margin-top:18px">Save changes</button></form>`)}`}
+function field(label,name,value,type="text",disabled=false){return `<label>${label}<input name="${name}" type="${type===true?"text":type}" value="${escapeHTML(value||"")}" ${disabled===true?"readonly":""}></label>`}
+function contentPage(key){
+ const u=currentUser;
+ if(key==="academics")return `${heading("Academic records","Your programme and subject information.")}${panel("Programme details",`<div class="data-list">${dataItem("Student",u.name)}${dataItem("Student ID",u.id)}${dataItem("Department",u.department)}${dataItem("Academic year",u.year)}${dataItem("Semester",u.semester)}${dataItem("Current CGPA",u.cgpa)}</div>`)}<br>${panel("Enrolled subjects",table(["Subject code","Subject name","Credits","Faculty"],sample.subjects))}`;
+ if(key==="attendance")return `${heading("Attendance","Review your subject-wise attendance summary.")}${panel("Attendance records",table(["Subject","Present classes","Total classes","Attendance"],sample.attendance.map(a=>[a[0],a[1],a[2],a[3]+"%"])))}`;
+ if(key==="timetable")return `${heading("Class timetable","Sample weekly timetable · confirm timings with your department.")}${panel("Weekly schedule",table(["Day","9:00–10:00","10:00–11:00","11:30–12:30","1:30–2:30"],sample.timetable))}`;
+ if(key==="assignments")return `${heading("Assignments","Track upcoming and completed academic work.")}${panel("Assignment tracker",table(["Assignment","Subject","Due date","Status"],sample.assignments.map(a=>[...a.slice(0,3),`<span class="pill ${a[3]==="Pending"?"pending":""}">${a[3]}</span>`])))}`;
+ if(key==="fees")return `${heading("Fee details","View your fee summary and payment information.")}<div class="dash-card-grid">${metric("Semester fee","₹45,000","₹","Illustrative amount only")}${metric("Amount paid",u.feeStatus==="Paid"?"₹45,000":"₹0","✓","Demo payment information")}${metric("Balance",u.feeStatus==="Paid"?"₹0":"₹45,000","!","Verify with accounts office")}${metric("Status",escapeHTML(u.feeStatus),"▤","Sample account status")}</div>${panel("Payment history",table(["Reference","Description","Date","Status"],[["DEMO-001","Semester fee","01 Dec 2026",'<span class="pill">Sample only</span>']]))}`;
+ if(key==="library")return `${heading("Library","Your issued books and return dates.")}${panel("Books issued",table(["Book title","Book ID","Issue date","Return date"],sample.books))}`;
+ if(key==="notices")return `${heading("Announcements","Important updates from your campus.")}${panel("Latest notices",sample.notices.map(n=>`<div class="notice-item"><b>${n[0]}</b><span>${n[1]}</span></div>`).join(""))}`;
+ if(key==="settings")return `${heading("Account settings","Manage your password and portal preferences.")}${panel("Change password",`<form id="passwordForm" class="profile-edit-grid"><label>Current password<input type="password" name="old" required></label><label>New password<input type="password" name="new" minlength="8" required></label><button class="btn btn-primary" type="submit">Update password</button></form><p class="panel-sub" style="margin-top:15px">This educational prototype stores demo account data in this browser only. Do not use a real password.</p>`)}`;
+ return overview();
+}
+function renderDashboard(){
+ if(!currentUser)return showPage("login");
+ $("#sideName").textContent=currentUser.name;$("#sideRole").textContent=currentUser.role;$("#sideInitials").textContent=initials(currentUser.name);$("#topInitials").textContent=initials(currentUser.name);$("#topName").textContent=currentUser.name.split(" ")[0];
+ $$(".dash-link").forEach(a=>a.classList.toggle("active",a.dataset.dash===activeDash));
+ $("#dashContent").innerHTML=activeDash==="overview"?overview():activeDash==="profile"?profilePage():contentPage(activeDash);
+ const pf=$("#profileForm");if(pf)pf.addEventListener("submit",saveProfile);
+ const pw=$("#passwordForm");if(pw)pw.addEventListener("submit",changePassword);
+}
+function saveProfile(e){e.preventDefault();const form=new FormData(e.target),users=getUsers(),u=users.find(x=>x.id===currentUser.id);for(const k of ["name","father","dob","email","phone","department","year","semester","address","emergency","blood"]){if(form.has(k))u[k]=String(form.get(k)).trim()}if(users.some(x=>x.id!==u.id&&x.email.toLowerCase()===u.email.toLowerCase())){toast("That email is already in use.");return}saveUsers(users);currentUser=u;renderDashboard();toast("Profile updated successfully.");}
+function changePassword(e){e.preventDefault();const f=new FormData(e.target),users=getUsers(),u=users.find(x=>x.id===currentUser.id);if(f.get("old")!==u.password){toast("Current password is incorrect.");return}u.password=f.get("new");saveUsers(users);toast("Password updated in this browser.");e.target.reset();}
+if(localStorage.getItem("campusiq_dark")==="1")$("#dashboardPage").classList.add("dark");
+const remembered=localStorage.getItem(SESSION_KEY);if(remembered){const user=getUsers().find(u=>u.id===remembered);if(user)goDashboard(user);else showPage("home")}else showPage("home");
+
+  </script>
+</body>
+</html>
